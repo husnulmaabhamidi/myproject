@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه تجهیزات اینترنتی حق‌نت</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #fef2f2 100%);
+        }
+        .gradient-header {
+            background: linear-gradient(135deg, #dc2626 0%, #2563eb 100%);
+        }
+        .price-tag {
+            background: linear-gradient(135deg, #dc2626 0%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            height: 400px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- هدر -->
+    <header class="gradient-header text-white py-4 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-wifi text-2xl ml-3"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold">حق‌نت</h1>
+                        <p class="text-sm opacity-90">فروشگاه تجهیزات اینترنتی</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="hidden md:flex items-center">
+                        <i class="fas fa-phone ml-2"></i>
+                        <span>شماره تماس: ۰۷۹۷۵۶۴۵۴۵</span>
+                    </div>
+                    <button class="bg-white text-blue-600 px-4 py-2 rounded-lg font-bold hover:bg-blue-50 transition">
+                        <i class="fas fa-user ml-2"></i>
+                        ثبت‌نام
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- منو -->
+    <nav class="bg-white shadow-sm py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-6 space-x-reverse text-gray-700">
+                <a href="#" class="hover:text-red-600 font-bold py-2">خانه</a>
+                <a href="#" class="hover:text-red-600 font-bold py-2">روترها</a>
+                <a href="#" class="hover:text-red-600 font-bold py-2">مودم‌ها</a>
+                <a href="#" class="hover:text-red-600 font-bold py-2">کابل‌های اینترنتی</a>
+                <a href="#" class="hover:text-red-600 font-bold py-2">راهنما</a>
+                <a href="#" class="hover:text-red-600 font-bold py-2">درباره ما</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محصولات -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">محصولات ویژه</h2>
+            <p class="text-gray-600">بهترین کیفیت و قیمت مناسب برای شما</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- محصول ۱ -->
+            <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                <div class="p-4 bg-gradient-to-br from-red-50 to-blue-50">
+                    <div class="bg-white rounded-lg p-4 flex items-center justify-center h-48">
+                        <img src="images/tenda.jpg" alt="Tenda AC6" class="max-h-full max-w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-32 h-32 bg-gray-200 rounded-lg flex items-center justify-center hidden">
+                            <i class="fas fa-wifi text-4xl text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">روتر Tenda AC6</h3>
+                    <div class="flex items-center mb-3">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-gray-600 mr-2">(۴.۳)</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-2xl font-bold price-tag">۸۵۰ افغانی</span>
+                        <span class="text-gray-500 line-through text-sm mr-2">۹۵۰ افغانی</span>
+                    </div>
+                    <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                        <li>• سرعت AC1200</li>
+                        <li>• چهار آنتن قوی</li>
+                        <li>• دارای اپلیکیشن موبایل</li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-red-600 to-blue-600 hover:from-red-700 hover:to-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
+                        <i class="fas fa-cart-plus ml-2"></i> افزودن به سبد خرید
+                    </button>
+                </div>
+            </div>
+
+            <!-- محصول ۲ -->
+            <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                <div class="p-4 bg-gradient-to-br from-blue-50 to-red-50">
+                    <div class="bg-white rounded-lg p-4 flex items-center justify-center h-48">
+                        <img src="images/tp-link-archer.jpg" alt="TP-Link Archer" class="max-h-full max-w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-32 h-32 bg-gray-200 rounded-lg flex items-center justify-center hidden">
+                            <i class="fas fa-router text-4xl text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">روتر TP-Link Archer C6</h3>
+                    <div class="flex items-center mb-3">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-600 mr-2">(۴.۸)</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-2xl font-bold price-tag">۱۲۰۰ افغانی</span>
+                        <span class="text-gray-500 line-through text-sm mr-2">۱۴۰۰ افغانی</span>
+                    </div>
+                    <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                        <li>• سرعت AC1200</li>
+                        <li>• چهار پورت LAN</li>
+                        <li>• کنترل والدین (Parental Control)</li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-red-600 to-blue-600 hover:from-red-700 hover:to-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
+                        <i class="fas fa-cart-plus ml-2"></i> افزودن به سبد خرید
+                    </button>
+                </div>
+            </div>
+
+            <!-- محصول ۳ -->
+            <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                <div class="p-4 bg-gradient-to-br from-red-50 to-blue-50">
+                    <div class="bg-white rounded-lg p-4 flex items-center justify-center h-48">
+                        <img src="images/d-link-dir.jpg" alt="D-Link DIR" class="max-h-full max-w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-32 h-32 bg-gray-200 rounded-lg flex items-center justify-center hidden">
+                            <i class="fas fa-network-wired text-4xl text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">روتر D-Link DIR-815</h3>
+                    <div class="flex items-center mb-3">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-gray-600 mr-2">(۴.۰)</span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-2xl font-bold price-tag">۶۵۰ افغانی</span>
+                        <span class="text-gray-500 line-through text-sm mr-2">۷۸۰ افغانی</span>
+                    </div>
+                    <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                        <li>• سرعت N300</li>
+                        <li>• دو آنتن قوی</li>
+                        <li>• تنظیم آسان</li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-red-600 to-blue-600 hover:from-red-700 hover:to-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
+                        <i class="fas fa-cart-plus ml-2"></i> افزودن به سبد خرید
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش آمار فروش -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">آمار فروش محصولات</h2>
+            <p class="text-gray-600">نمایش گرافیکی میزان فروش محصولات در ماه‌های اخیر</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- نمودار اول: فروش ماهانه -->
+            <div class="chart-container">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">فروش ماهانه محصولات</h3>
+                <canvas id="monthlySalesChart"></canvas>
+            </div>
+            
+            <!-- نمودار دوم: مقایسه محصولات -->
+            <div class="chart-container">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">مقایسه فروش محصولات</h3>
+                <canvas id="productComparisonChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر -->
+    <footer class="gradient-header text-white py-8 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>© ۲۰۲۵ حق‌نت | تمام حقوق محفوظ است</p>
+        </div>
+    </footer>
+
+    <script>
+        // منتظر می‌مانیم تا صفحه کاملاً بارگذاری شود
+        document.addEventListener('DOMContentLoaded', function() {
+            // نمودار فروش ماهانه
+            const monthlySalesCtx = document.getElementById('monthlySalesChart').getContext('2d');
+            const monthlySalesChart = new Chart(monthlySalesCtx, {
+                type: 'line',
+                data: {
+                    labels: ['حمل', 'ثور', 'جوزا', 'سرطان', 'اسد'], // ماه‌های فارسی
+                    datasets: [
+                        {
+                            label: 'Tenda AC6',
+                            data: [65, 59, 80, 100, 110],
+                            borderColor: '#dc2626',
+                            backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'TP-Link Archer',
+                            data: [28, 48, 40, 35, 60],
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'D-Link DIR',
+                            data: [45, 25, 60, 39, 70],
+                            borderColor: '#16a34a',
+                            backgroundColor: 'rgba(22, 163, 74, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            rtl: true
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'تعداد فروش'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // نمودار مقایسه محصولات
+            const productComparisonCtx = document.getElementById('productComparisonChart').getContext('2d');
+            const productComparisonChart = new Chart(productComparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tenda AC6', 'TP-Link Archer', 'D-Link DIR'],
+                    datasets: [{
+                        label: 'تعداد فروش کل',
+                        data: [204, 116, 130],
+                        backgroundColor: [
+                            'rgba(220, 38, 38, 0.8)',
+                            'rgba(37, 99, 235, 0.8)',
+                            'rgba(22, 163, 74, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(220, 38, 38)',
+                            'rgb(37, 99, 235)',
+                            'rgb(22, 163, 74)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'تعداد فروش'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

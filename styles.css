@@ -1,0 +1,79 @@
+/* فونت Vazir برای فارسی */
+body {
+    font-family: 'Vazir', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #fef2f2 100%);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.gradient-header {
+    background: linear-gradient(135deg, #dc2626 0%, #2563eb 100%);
+}
+
+.price-tag {
+    background: linear-gradient(135deg, #dc2626 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.product-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.chart-container {
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    height: 400px;
+    position: relative;
+}
+
+/* استایل‌های اضافی برای بهبود ظاهر */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: bold;
+}
+
+nav a {
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+nav a:hover::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(135deg, #dc2626 0%, #2563eb 100%);
+}
+
+button {
+    transition: all 0.3s ease;
+}
+
+/* آیکون‌های سفارشی */
+.fa-router:before {
+    content: "📶";
+    font-family: 'Font Awesome 6 Free';
+}
+
+.fa-network-wired:before {
+    content: "🔗";
+    font-family: 'Font Awesome 6 Free';
+}
+
+/* اطمینان از نمایش صحیح نمودارها */
+canvas {
+    max-width: 100% !important;
+    height: 300px !important;
+}
